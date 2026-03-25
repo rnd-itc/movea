@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🦁 تحرير بالحركة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#fff9f0;
+--amber:#f59e0b;--amber2:#d97706;
+--coral:#f87171;--coral2:#ef4444;
+--teal:#34d399;--teal2:#059669;
+--blue:#60a5fa;--blue2:#2563eb;
+--purple:#a78bfa;--purple2:#7c3aed;
+--pink:#f9a8d4;--pink2:#ec4899;
+--ink:#1c1917;--mid:#57534e;--muted:#a8a29e;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{height:100%;background:var(--bg);}
+body{font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(65px);opacity:0.2;animation:blobMove var(--d,20s) ease-in-out infinite alternate;}
+@keyframes blobMove{from{transform:translate(0,0);}to{transform:translate(var(--tx,25px),var(--ty,20px));}}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:22px 18px 60px;max-width:520px;margin:0 auto;flex-direction:column;align-items:center;}
+.screen.active{display:flex;animation:fadeIn 0.4s cubic-bezier(0.22,1,0.36,1);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero{margin:28px 0 12px;position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;}
+.hero-svg{width:130px;height:130px;animation:heroBounce 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(245,158,11,0.4));}
+@keyframes heroBounce{0%,100%{transform:translateY(0) scale(1);}45%{transform:translateY(-14px) scale(1.04,0.97);}55%{transform:translateY(-14px) scale(0.97,1.03);}}
+.hero-shadow{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:70px;height:14px;border-radius:50%;background:rgba(245,158,11,0.2);filter:blur(6px);animation:shadowPulse 2.4s ease-in-out infinite;}
+@keyframes shadowPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:0.5;}50%{transform:translateX(-50%) scaleX(0.65);opacity:0.2;}}
+.ring{position:absolute;border-radius:50%;border:3px solid rgba(245,158,11,0.3);animation:ringExpand 2.4s ease-out infinite;}
+.r1{width:155px;height:155px;animation-delay:0s;}
+.r2{width:185px;height:185px;animation-delay:0.6s;}
+@keyframes ringExpand{0%{transform:scale(0.8);opacity:0.8;}100%{transform:scale(1.2);opacity:0;}}
+.home-title{font-size:2.6rem;font-weight:900;color:var(--ink);text-align:center;margin-bottom:6px;letter-spacing:-0.5px;}
+.home-title em{color:var(--coral2);font-style:normal;}
+.home-intro{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 3px 16px rgba(0,0,0,0.07);font-size:1.1rem;color:var(--mid);line-height:1.75;text-align:center;margin-bottom:22px;max-width:360px;}
+.home-intro strong{color:var(--ink);}
+.ebar-wrap{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 3px 16px rgba(0,0,0,0.07);margin-bottom:22px;}
+.ebar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.ebar-label{font-size:1rem;font-weight:800;color:var(--ink);}
+.ebar-val{font-size:1.1rem;font-weight:900;color:var(--coral2);}
+.ebar-track{height:20px;background:#fee2e2;border-radius:30px;overflow:hidden;}
+.ebar-fill{height:100%;border-radius:30px;background:linear-gradient(90deg,#34d399,#fbbf24,#f87171);transition:width 1s cubic-bezier(0.4,0,0.2,1);}
+.ebar-faces{display:flex;justify-content:space-between;margin-top:6px;font-size:1.3rem;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:380px;}
+.gcard{border:none;border-radius:22px;padding:20px 12px 16px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,0.1);font-family:'Cairo',sans-serif;position:relative;overflow:hidden;}
+.gcard:active{transform:scale(0.93);}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.15);}
+.gcard-shine{position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent);border-radius:22px 22px 0 0;pointer-events:none;}
+.gi{font-size:2.6rem;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.2));}
+.gt{font-size:1.05rem;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.25);}
+.gs{font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.88);}
+.gc1{background:linear-gradient(145deg,#f87171,#dc2626);}
+.gc2{background:linear-gradient(145deg,#60a5fa,#2563eb);}
+.gc3{background:linear-gradient(145deg,#34d399,#059669);}
+.gc4{background:linear-gradient(145deg,#fbbf24,#d97706);}
+.gc5{background:linear-gradient(145deg,#a78bfa,#7c3aed);}
+.gc6{background:linear-gradient(145deg,#f9a8d4,#db2777);}
+.back-btn{align-self:flex-start;background:rgba(255,255,255,0.9);border:none;cursor:pointer;color:var(--mid);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;padding:9px 16px;margin-bottom:14px;display:flex;align-items:center;gap:4px;border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;z-index:10;touch-action:manipulation;}
+.back-btn:hover{background:#fff;color:var(--ink);}
+.g-head{width:100%;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 3px 14px rgba(0,0,0,0.07);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.g-head-icon{font-size:2.4rem;}
+.g-head-title{font-size:1.45rem;font-weight:900;color:var(--ink);margin-bottom:1px;}
+.g-head-sub{font-size:0.88rem;color:var(--mid);line-height:1.4;}
+.stars-wrap{display:flex;gap:7px;justify-content:center;margin-bottom:16px;}
+.star{font-size:2rem;opacity:0.2;transition:opacity 0.3s,transform 0.3s;}
+.star.on{opacity:1;transform:scale(1.2);animation:starBurst 0.35s cubic-bezier(0.175,0.885,0.32,1.275);}
+@keyframes starBurst{0%{transform:scale(0);}100%{transform:scale(1.2);}}
+.game-msg{font-size:1.5rem;font-weight:800;color:var(--ink);text-align:center;min-height:64px;line-height:1.45;margin-bottom:14px;}
+.btn{padding:14px 28px;border:none;border-radius:16px;font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:800;cursor:pointer;transition:all 0.2s;width:100%;max-width:320px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn:active{transform:scale(0.96);}
+.b-coral{background:linear-gradient(135deg,#f87171,#ef4444);color:#fff;box-shadow:0 4px 16px rgba(239,68,68,0.3);}
+.b-teal{background:linear-gradient(135deg,#34d399,#059669);color:#fff;box-shadow:0 4px 16px rgba(16,185,129,0.3);}
+.b-amber{background:linear-gradient(135deg,#fbbf24,#d97706);color:#fff;box-shadow:0 4px 16px rgba(245,158,11,0.3);}
+.b-ghost{background:#fff;border:2px solid rgba(0,0,0,0.09);color:var(--mid);box-shadow:0 2px 8px rgba(0,0,0,0.06);font-size:1rem;margin-top:8px;}
+/* SHAKE */
+.shake-body-wrap{position:relative;width:220px;height:240px;margin:4px 0 14px;display:flex;align-items:center;justify-content:center;}
+.shake-body-svg{width:180px;height:220px;filter:drop-shadow(0 6px 16px rgba(245,158,11,0.35));}
+.body-torso{transform-origin:50% 60%;}
+.body-arm-l{transform-origin:32% 32%;}
+.body-arm-r{transform-origin:68% 32%;}
+.body-leg-l{transform-origin:42% 65%;}
+.body-leg-r{transform-origin:58% 65%;}
+.shake-body-svg.shaking .body-torso{animation:torsoBounce 0.4s ease-in-out 2;}
+.shake-body-svg.shaking .body-arm-l{animation:armSwingL 0.3s ease-in-out 3;}
+.shake-body-svg.shaking .body-arm-r{animation:armSwingR 0.3s ease-in-out 3 0.1s;}
+.shake-body-svg.shaking .body-leg-l{animation:legSwingL 0.35s ease-in-out 2;}
+.shake-body-svg.shaking .body-leg-r{animation:legSwingR 0.35s ease-in-out 2 0.18s;}
+@keyframes torsoBounce{0%{transform:rotate(-4deg);}25%{transform:rotate(4deg) scaleY(0.95);}50%{transform:rotate(-4deg) scaleY(1.05);}75%{transform:rotate(3deg);}100%{transform:rotate(0);}}
+@keyframes armSwingL{0%{transform:rotate(0deg);}30%{transform:rotate(-55deg);}70%{transform:rotate(30deg);}100%{transform:rotate(0deg);}}
+@keyframes armSwingR{0%{transform:rotate(0deg);}30%{transform:rotate(55deg);}70%{transform:rotate(-30deg);}100%{transform:rotate(0deg);}}
+@keyframes legSwingL{0%{transform:rotate(0deg);}40%{transform:rotate(-35deg);}80%{transform:rotate(20deg);}100%{transform:rotate(0);}}
+@keyframes legSwingR{0%{transform:rotate(0deg);}40%{transform:rotate(35deg);}80%{transform:rotate(-20deg);}100%{transform:rotate(0);}}
+.shake-burst{position:absolute;font-size:1.8rem;animation:shBurst 0.6s ease-out forwards;pointer-events:none;}
+@keyframes shBurst{0%{transform:scale(0.3);opacity:1;}100%{transform:scale(1.5) translateY(-40px);opacity:0;}}
+.shake-wave{position:absolute;width:200px;height:200px;border-radius:50%;border:4px solid rgba(245,158,11,0.4);top:50%;left:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;}
+.shake-wave.pop{animation:wavePop 0.5s ease-out forwards;}
+@keyframes wavePop{0%{transform:translate(-50%,-50%) scale(0);opacity:1;}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0;}}
+.shake-progress{width:100%;max-width:300px;height:24px;background:#fef3c7;border-radius:30px;overflow:hidden;box-shadow:inset 0 2px 6px rgba(0,0,0,0.08);margin-bottom:16px;}
+.shake-fill{height:100%;border-radius:30px;width:0%;background:linear-gradient(90deg,#34d399,#fbbf24,#f87171);transition:width 0.3s ease-out;position:relative;overflow:hidden;}
+.shake-fill::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shimmer 1.5s ease-in-out infinite;}
+@keyframes shimmer{0%{left:-100%;}100%{left:200%;}}
+.shake-counter{font-size:3.5rem;font-weight:900;color:var(--coral2);margin-bottom:6px;}
+/* JUMP */
+.jump-scene{width:100%;max-width:340px;height:220px;position:relative;margin:6px 0 16px;background:linear-gradient(180deg,#e0f2fe 0%,#bae6fd 60%,#7dd3fc 100%);border-radius:24px;overflow:hidden;box-shadow:0 6px 24px rgba(59,130,246,0.2);}
+.cloud{position:absolute;background:#fff;border-radius:30px;opacity:0.8;animation:cloudDrift var(--cd,12s) linear infinite;}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%;}
+.cloud:nth-child(1){width:70px;height:24px;top:8px;animation-duration:14s;}
+.cloud:nth-child(1)::before{width:34px;height:34px;top:-14px;right:14px;}
+.cloud:nth-child(1)::after{width:24px;height:24px;top:-10px;right:32px;}
+.cloud:nth-child(2){width:50px;height:18px;top:4px;animation-duration:10s;animation-delay:-5s;}
+.cloud:nth-child(2)::before{width:26px;height:26px;top:-12px;right:10px;}
+@keyframes cloudDrift{from{right:-100px;}to{right:calc(100% + 100px);}}
+.jump-ground{position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(180deg,#86efac,#4ade80);border-radius:0 0 24px 24px;}
+.jump-ground::before{content:'';position:absolute;top:-6px;left:0;right:0;height:12px;background:#bbf7d0;border-radius:50%;}
+.jump-char{position:absolute;bottom:50px;left:50%;transform:translateX(-50%);width:60px;height:70px;transition:bottom 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;align-items:center;}
+.jump-char.jumping{bottom:140px;}
+.jump-char-body{font-size:3rem;line-height:1;display:block;}
+.jump-char-shadow{width:40px;height:10px;border-radius:50%;background:rgba(0,0,0,0.15);filter:blur(3px);transition:all 0.4s;margin-top:2px;}
+.jump-char.jumping .jump-char-shadow{width:24px;opacity:0.4;}
+.jump-stars-fly{position:absolute;pointer-events:none;font-size:1.5rem;animation:starFly 0.8s ease-out forwards;}
+@keyframes starFly{0%{transform:translate(0,0) scale(0.5);opacity:1;}100%{transform:translate(var(--sx,20px),var(--sy,-60px)) scale(1.2);opacity:0;}}
+.jump-counter{font-size:3.8rem;font-weight:900;color:var(--blue2);margin-bottom:8px;}
+.jump-tap-btn{width:160px;height:160px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 38% 35%,#60a5fa,#2563eb 65%,#1d4ed8);font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:900;color:#fff;box-shadow:0 8px 0 #1e3a8a, 0 10px 30px rgba(37,99,235,0.4);transition:all 0.12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:8px;position:relative;overflow:hidden;}
+.jump-tap-btn::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,0.3),transparent 60%);}
+.jump-tap-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #1e3a8a;}
+.jump-tap-btn.bouncing{animation:btnBounce 0.3s ease;}
+@keyframes btnBounce{0%{transform:scale(1);}40%{transform:scale(0.88);}70%{transform:scale(1.06);}100%{transform:scale(1);}}
+/* ROAR */
+.roar-scene{width:100%;max-width:340px;height:220px;position:relative;margin:6px 0 14px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 80%,#fde68a 0%,#fbbf24 40%,#f59e0b 100%);display:flex;align-items:center;justify-content:center;}
+.roar-lion{font-size:5rem;z-index:3;position:relative;transition:transform 0.2s,filter 0.2s;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.2));}
+.roar-scene.active .roar-lion{transform:scale(1.3);filter:drop-shadow(0 0 20px rgba(255,100,0,0.8)) drop-shadow(0 4px 12px rgba(0,0,0,0.3));animation:lionRoar 0.3s ease-in-out infinite alternate;}
+@keyframes lionRoar{from{transform:scale(1.25) rotate(-3deg);}to{transform:scale(1.35) rotate(3deg);}}
+.roar-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:4px solid rgba(255,200,50,0.6);transform:translate(-50%,-50%) scale(0);}
+.roar-ring.explode{animation:roarRingExplode 0.8s ease-out forwards;}
+@keyframes roarRingExplode{0%{transform:translate(-50%,-50%) scale(0.3);opacity:1;}100%{transform:translate(-50%,-50%) scale(3);opacity:0;}}
+.roar-pbar-wrap{width:100%;max-width:300px;height:26px;background:#fef3c7;border-radius:30px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);margin-bottom:16px;}
+.roar-pbar{height:100%;border-radius:30px;width:0%;background:linear-gradient(90deg,#fbbf24,#f87171,#ef4444);transition:width 0.2s;position:relative;overflow:hidden;}
+.roar-pbar::after{content:'زئير!';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:0.75rem;font-weight:900;color:#fff;opacity:0.9;white-space:nowrap;}
+.roar-big-btn{width:160px;height:160px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 38% 35%,#f87171,#dc2626 65%,#b91c1c);box-shadow:0 8px 0 #7f1d1d, 0 10px 30px rgba(220,38,38,0.45);transition:all 0.12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:900;color:#fff;position:relative;overflow:hidden;}
+.roar-big-btn::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,0.3),transparent 60%);}
+.roar-big-btn:active,.roar-big-btn.active{transform:translateY(6px);box-shadow:0 2px 0 #7f1d1d;}
+/* FIST */
+.fist-scene{width:100%;max-width:340px;height:220px;position:relative;margin:6px 0 16px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-radius:24px;overflow:hidden;box-shadow:0 6px 24px rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;}
+.arms-svg{width:200px;height:200px;filter:drop-shadow(0 4px 12px rgba(124,58,237,0.3));}
+.arm-left{transform-box:fill-box;transform-origin:100% 50%;transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);}
+.arm-right{transform-box:fill-box;transform-origin:0% 50%;transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);}
+.arms-svg.raised .arm-left{transform:rotate(100deg);}
+.arms-svg.raised .arm-right{transform:rotate(-100deg);}
+.arms-svg.raised .star-L{animation:starPop2 0.4s ease-out 0.2s both;}
+.arms-svg.raised .star-R{animation:starPop2 0.4s ease-out 0.3s both;}
+.star-L,.star-R{opacity:0;}
+@keyframes starPop2{0%{transform:scale(0);opacity:0;}60%{opacity:1;transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+.fist-explosion{position:absolute;top:10%;font-size:2rem;opacity:0;pointer-events:none;}
+.fist-explosion.pop{animation:expPop 0.6s ease-out forwards;}
+@keyframes expPop{0%{transform:scale(0.3) translateY(0);opacity:1;}60%{transform:scale(1.4) translateY(-20px);opacity:1;}100%{transform:scale(1.8) translateY(-40px);opacity:0;}}
+.fist-instruct{background:#fff;border-radius:16px;padding:14px 16px;font-size:1.1rem;color:var(--mid);line-height:1.7;text-align:center;width:100%;max-width:320px;box-shadow:0 2px 10px rgba(0,0,0,0.07);margin-bottom:14px;}
+.fist-counter{font-size:3.5rem;font-weight:900;color:var(--purple2);margin-bottom:6px;}
+.fist-tap-btn{width:160px;height:160px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 38% 35%,#a78bfa,#7c3aed 65%,#5b21b6);box-shadow:0 8px 0 #3b0764, 0 10px 30px rgba(124,58,237,0.4);transition:all 0.12s;font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:900;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden;}
+.fist-tap-btn::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,0.3),transparent 60%);}
+.fist-tap-btn:active,.fist-tap-btn.tapped{transform:translateY(6px);box-shadow:0 2px 0 #3b0764;}
+/* DANCE */
+.dance-stage{width:100%;max-width:360px;height:300px;position:relative;margin:4px 0 12px;background:linear-gradient(145deg,#0f172a,#1e293b);border-radius:24px;overflow:visible;box-shadow:0 6px 30px rgba(0,0,0,0.35);}
+.disco-lights{position:absolute;inset:0;pointer-events:none;}
+.disco-light{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.35;animation:discoSpin var(--ds,3s) linear infinite;}
+@keyframes discoSpin{from{transform:rotate(0deg) translateX(60px);}to{transform:rotate(360deg) translateX(60px);}}
+.dance-floor{position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(180deg,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;gap:8px;}
+.floor-tile{width:20px;height:20px;border-radius:4px;animation:tileFlash 1s ease-in-out infinite var(--tfd,0s);}
+@keyframes tileFlash{0%,100%{opacity:0.2;}50%{opacity:0.9;}}
+.dance-char{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:200px;height:230px;filter:drop-shadow(0 0 22px rgba(255,255,255,0.7));}
+.dc-body{transform-box:fill-box;transform-origin:50% 50%;}
+.dc-arm-l{transform-box:fill-box;transform-origin:100% 50%;}
+.dc-arm-r{transform-box:fill-box;transform-origin:0% 50%;}
+.dc-leg-l{transform-box:fill-box;transform-origin:50% 0%;}
+.dc-leg-r{transform-box:fill-box;transform-origin:50% 0%;}
+.dance-char.move-kick .dc-body{animation:dcBodySway 0.5s ease-in-out infinite alternate;}
+.dance-char.move-kick .dc-leg-l{animation:dcKickL 0.5s ease-in-out infinite alternate;}
+.dance-char.move-kick .dc-leg-r{animation:dcKickR 0.5s ease-in-out infinite alternate 0.25s;}
+.dance-char.move-arms .dc-arm-l{animation:dcArmRaise 0.5s ease-in-out infinite alternate;}
+.dance-char.move-arms .dc-arm-r{animation:dcArmRaiseR 0.5s ease-in-out infinite alternate 0.15s;}
+.dance-char.move-arms .dc-body{animation:dcBodySway 0.6s ease-in-out infinite alternate;}
+.dance-char.move-stomp .dc-leg-l{animation:dcStompL 0.4s ease-in-out infinite;}
+.dance-char.move-stomp .dc-leg-r{animation:dcStompR 0.4s ease-in-out infinite 0.2s;}
+.dance-char.move-stomp .dc-body{animation:dcBounce 0.4s ease-in-out infinite;}
+.dance-char.move-spin{animation:fullSpin 0.8s linear infinite;}
+.dance-char.move-jump{animation:jumpBounce 0.5s cubic-bezier(0.4,0,0.2,1) infinite;}
+.dance-char.move-jump .dc-arm-l{animation:dcArmRaise 0.5s ease-in-out infinite alternate;}
+.dance-char.move-jump .dc-arm-r{animation:dcArmRaiseR 0.5s ease-in-out infinite alternate 0.1s;}
+.dance-char.move-free .dc-body{animation:dcBodySway 0.3s ease-in-out infinite alternate;}
+.dance-char.move-free .dc-arm-l{animation:dcArmRaise 0.35s ease-in-out infinite alternate;}
+.dance-char.move-free .dc-arm-r{animation:dcArmRaiseR 0.35s ease-in-out infinite alternate 0.1s;}
+.dance-char.move-free .dc-leg-l{animation:dcKickL 0.4s ease-in-out infinite alternate;}
+.dance-char.move-free .dc-leg-r{animation:dcKickR 0.4s ease-in-out infinite alternate 0.2s;}
+@keyframes dcBodySway{from{transform:translateX(-4px) rotate(-4deg);}to{transform:translateX(4px) rotate(4deg);}}
+@keyframes dcBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes dcKickL{from{transform:rotate(0deg);}to{transform:rotate(-60deg);}}
+@keyframes dcKickR{from{transform:rotate(0deg);}to{transform:rotate(60deg);}}
+@keyframes dcArmRaise{from{transform:rotate(0deg);}to{transform:rotate(100deg);}}
+@keyframes dcArmRaiseR{from{transform:rotate(0deg);}to{transform:rotate(-100deg);}}
+@keyframes dcStompL{0%,100%{transform:rotate(0);}50%{transform:rotate(-50deg);}}
+@keyframes dcStompR{0%,100%{transform:rotate(0);}50%{transform:rotate(50deg);}}
+@keyframes fullSpin{from{transform:translateX(-50%) rotate(0deg) scale(1);}50%{transform:translateX(-50%) rotate(180deg) scale(1.1);}to{transform:translateX(-50%) rotate(360deg) scale(1);}}
+@keyframes jumpBounce{0%,100%{transform:translateX(-50%) translateY(0);}45%{transform:translateX(-50%) translateY(-40px) scale(1.05);}}
+.dance-move-card{width:100%;max-width:320px;background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 4px 16px rgba(0,0,0,0.09);text-align:center;margin-bottom:14px;border:3px solid transparent;transition:all 0.3s;}
+.dance-move-card.active{border-color:var(--pink2);box-shadow:0 4px 20px rgba(236,72,153,0.25);}
+.dmc-icon{font-size:3rem;margin-bottom:8px;}
+.dmc-title{font-size:1.5rem;font-weight:900;color:var(--ink);margin-bottom:4px;}
+.dmc-desc{font-size:1.05rem;color:var(--mid);line-height:1.55;}
+.dance-timer{font-size:3.5rem;font-weight:900;color:var(--pink2);min-height:70px;display:flex;align-items:center;justify-content:center;}
+.dance-start-btn{padding:16px 32px;border:none;border-radius:50px;background:linear-gradient(135deg,#f9a8d4,#ec4899);color:#fff;font-family:'Cairo',sans-serif;font-size:1.3rem;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(236,72,153,0.35);transition:all 0.2s;width:100%;max-width:260px;}
+.dance-start-btn:active{transform:scale(0.96);}
+/* BREATH */
+.balloon-scene{position:relative;width:200px;height:250px;margin:6px 0 10px;display:flex;align-items:flex-end;justify-content:center;}
+.balloon-svg{width:160px;transform-origin:50% 100%;filter:drop-shadow(0 8px 20px rgba(236,72,153,0.3));}
+.breath-phase-big{font-size:2.2rem;font-weight:900;color:var(--ink);text-align:center;min-height:68px;line-height:1.4;margin-bottom:8px;}
+.breath-num{font-size:5rem;font-weight:900;color:var(--pink2);min-height:80px;display:flex;align-items:center;justify-content:center;}
+.breath-dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px;}
+.b-dot{width:14px;height:14px;border-radius:50%;background:#fce7f3;border:2px solid #f9a8d4;transition:all 0.4s;}
+.b-dot.done{background:var(--pink2);border-color:var(--pink2);transform:scale(1.2);}
+/* COMPLETION */
+.completion{display:none;position:fixed;inset:0;z-index:100;background:rgba(255,249,240,0.97);backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;}
+.completion.show{display:flex;animation:fadeIn 0.35s ease;}
+.comp-char{font-size:6rem;animation:compPop 0.6s cubic-bezier(0.175,0.885,0.32,1.275) both;}
+@keyframes compPop{from{transform:scale(0) rotate(-20deg);}to{transform:scale(1) rotate(0);}}
+.comp-title{font-size:2.4rem;font-weight:900;color:var(--ink);}
+.comp-msg{font-size:1.2rem;color:var(--mid);line-height:1.75;max-width:300px;}
+.conf-piece{position:fixed;border-radius:2px;pointer-events:none;animation:confFall var(--d,3s) linear var(--dl,0s) forwards;z-index:999;}
+@keyframes confFall{0%{opacity:1;transform:translateY(-10px) rotate(0);}100%{opacity:0;transform:translateY(110vh) rotate(720deg);}}
+</style>
+</head>
+<body>
+<div class="bg">
+<div class="blob" style="width:400px;height:400px;background:#fde68a;top:-80px;right:-80px;--d:22s;--tx:22px;--ty:16px;"></div>
+<div class="blob" style="width:340px;height:340px;background:#bbf7d0;bottom:-60px;left:-60px;--d:26s;--tx:-18px;--ty:14px;"></div>
+<div class="blob" style="width:260px;height:260px;background:#fca5a5;top:40%;right:-40px;--d:18s;--tx:14px;--ty:-20px;"></div>
+<div class="blob" style="width:200px;height:200px;background:#ddd6fe;top:22%;left:-40px;--d:20s;--tx:18px;--ty:18px;"></div>
+</div>
+
+<!-- الرئيسية -->
+<div id="screen-home" class="screen active">
+<div class="hero">
+<div class="ring r1"></div><div class="ring r2"></div>
+<svg class="hero-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="62" r="36" fill="#f59e0b"/><ellipse cx="44" cy="46" rx="12" ry="10" fill="#f59e0b"/><ellipse cx="76" cy="46" rx="12" ry="10" fill="#f59e0b"/><ellipse cx="36" cy="56" rx="10" ry="12" fill="#fbbf24"/><ellipse cx="84" cy="56" rx="10" ry="12" fill="#fbbf24"/><ellipse cx="40" cy="72" rx="11" ry="9" fill="#f59e0b"/><ellipse cx="80" cy="72" rx="11" ry="9" fill="#f59e0b"/><circle cx="60" cy="62" r="27" fill="#fde68a"/><ellipse cx="51" cy="58" rx="5" ry="5.5" fill="white"/><ellipse cx="69" cy="58" rx="5" ry="5.5" fill="white"/><ellipse cx="52" cy="59" rx="3" ry="3.5" fill="#1c1917"/><ellipse cx="70" cy="59" rx="3" ry="3.5" fill="#1c1917"/><circle cx="53" cy="57.5" r="1.2" fill="white"/><circle cx="71" cy="57.5" r="1.2" fill="white"/><ellipse cx="60" cy="66" rx="7" ry="5" fill="#f97316"/><ellipse cx="60" cy="67" rx="4" ry="2.5" fill="#ea580c"/><path d="M54 71 Q60 76 66 71" stroke="#ea580c" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="40" rx="9" ry="9" fill="#f59e0b"/><ellipse cx="40" cy="40" rx="5" ry="5" fill="#fde68a"/><ellipse cx="80" cy="40" rx="9" ry="9" fill="#f59e0b"/><ellipse cx="80" cy="40" rx="5" ry="5" fill="#fde68a"/><line x1="38" y1="67" x2="52" y2="65" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/><line x1="38" y1="70" x2="52" y2="68" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/><line x1="68" y1="65" x2="82" y2="67" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/><line x1="68" y1="68" x2="82" y2="70" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+<div class="hero-shadow"></div>
+</div>
+<div class="home-title">تحرير <em>بالحركة!</em></div>
+<div class="home-intro">
+عندما نشعر بـ<strong>ضغط أو خوف أو طاقة كبيرة</strong> في الجسم —<br>الجسم يحتاج يتحرك! 🦁 هيا نحرّر معًا!
+</div>
+<div class="ebar-wrap">
+<div class="ebar-top">
+<div class="ebar-label">⚡ طاقتي:</div>
+<div class="ebar-val" id="energy-val">عالية!</div>
+</div>
+<div class="ebar-track"><div class="ebar-fill" id="energy-fill" style="width:88%"></div></div>
+<div class="ebar-faces"><span>😌</span><span>😊</span><span>😄</span><span>😤</span><span>🌋</span></div>
+</div>
+<div class="grid">
+<button class="gcard gc1" onclick="initShake()"><div class="gcard-shine"></div><div class="gi">🕴️</div><div class="gt">هزّ الجسم!</div><div class="gs">هزّوا كل الجسم</div></button>
+<button class="gcard gc2" onclick="initJump()"><div class="gcard-shine"></div><div class="gi">🦘</div><div class="gt">قفز!</div><div class="gs">اقفزوا واضغطوا</div></button>
+<button class="gcard gc3" onclick="initRoar()"><div class="gcard-shine"></div><div class="gi">🦁</div><div class="gt">زئير!</div><div class="gs">اضغطوا وزأروا بصوت عالٍ</div></button>
+<button class="gcard gc4" onclick="initFist()"><div class="gcard-shine"></div><div class="gi">🙌</div><div class="gt">أيدي للأعلى!</div><div class="gs">ارفعوا الأيدي بقوة</div></button>
+<button class="gcard gc5" onclick="initDance()"><div class="gcard-shine"></div><div class="gi">🕺</div><div class="gt">رقص!</div><div class="gs">ارقصوا حسب التعليمات</div></button>
+<button class="gcard gc6" onclick="initBreath()"><div class="gcard-shine"></div><div class="gi">🎈</div><div class="gt">بالون التنفس</div><div class="gs">شهيق وزفير</div></button>
+</div>
+<div style="height:20px;"></div>
+</div>
+
+<!-- هزّ الجسم -->
+<div id="screen-shake" class="screen">
+<button class="back-btn" onclick="goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🕴️</div><div><div class="g-head-title">هزّ الجسم!</div><div class="g-head-sub">هزّوا الجسم كله — أيدي، أرجل، كل شيء!</div></div></div>
+<div class="stars-wrap" id="shake-stars">⭐⭐⭐⭐⭐</div>
+<div class="game-msg" id="shake-msg">هزّوا الجسم كله واضغطوا! 🕺💥</div>
+<div style="position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+<div class="shake-body-wrap">
+<svg class="shake-body-svg" id="shake-body" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="16" r="13" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="44" cy="15" r="2.5" fill="#1c1917"/><circle cx="56" cy="15" r="2.5" fill="#1c1917"/><path d="M44 21 Q50 25 56 21" stroke="#f97316" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="body-torso"><rect x="36" y="30" width="28" height="32" rx="10" fill="#f87171"/></g>
+<g class="body-arm-l"><rect x="18" y="30" width="18" height="9" rx="4.5" fill="#fbbf24" transform="rotate(30 27 35)"/><circle cx="16" cy="38" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<g class="body-arm-r"><rect x="64" y="30" width="18" height="9" rx="4.5" fill="#fbbf24" transform="rotate(-30 73 35)"/><circle cx="84" cy="38" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<g class="body-leg-l"><rect x="36" y="58" width="11" height="32" rx="5.5" fill="#60a5fa"/><ellipse cx="41" cy="94" rx="8" ry="5" fill="#2563eb"/></g>
+<g class="body-leg-r"><rect x="53" y="58" width="11" height="32" rx="5.5" fill="#60a5fa"/><ellipse cx="59" cy="94" rx="8" ry="5" fill="#2563eb"/></g>
+</svg>
+<div class="shake-wave" id="shake-wave"></div>
+</div>
+</div>
+<div class="shake-progress"><div class="shake-fill" id="shake-fill"></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="font-size:1.1rem;color:var(--mid);font-weight:700;">هزّات:</span><div class="shake-counter" id="shake-cnt">0</div></div>
+<button class="btn b-amber" onclick="triggerShake()" style="max-width:320px;padding:20px;font-size:1.4rem;">🕺 هزّيت! اضغط/ي!</button>
+<button class="btn b-coral" onclick="initShake()" style="margin-top:10px;">🔄 من البداية</button>
+<button class="btn b-ghost" onclick="goHome()">رجوع للقائمة</button>
+</div>
+
+<!-- قفز -->
+<div id="screen-jump" class="screen">
+<button class="back-btn" onclick="goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🦘</div><div><div class="g-head-title">قفز!</div><div class="g-head-sub">اقفزوا للأعلى! كل قفزة = ضغطة على الزر</div></div></div>
+<div class="stars-wrap" id="jump-stars">⭐⭐⭐⭐⭐</div>
+<div class="game-msg" id="jump-msg">اقفزوا واضغطوا مع كل قفزة! 🦘</div>
+<div class="jump-scene" id="jump-scene">
+<div class="sky-clouds"><div class="cloud" style="right:10%;"></div><div class="cloud" style="right:55%;"></div></div>
+<div class="jump-ground"></div>
+<div class="jump-char" id="jump-char"><span class="jump-char-body">🦘</span><div class="jump-char-shadow"></div></div>
+</div>
+<div class="jump-counter" id="jump-cnt">0</div>
+<button class="jump-tap-btn" id="jump-btn" ontouchstart="doJump(event)" onclick="doJump(event)"><span style="font-size:2.4rem;">🦘</span><span>اقفزوا<br>واضغطوا!</span></button>
+<button class="btn b-teal" onclick="initJump()" style="margin-top:12px;">🔄 مرة ثانية!</button>
+<button class="btn b-ghost" onclick="goHome()">رجوع للقائمة</button>
+</div>
+
+<!-- زئير -->
+<div id="screen-roar" class="screen">
+<button class="back-btn" onclick="stopRoar();goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🦁</div><div><div class="g-head-title">زئير!</div><div class="g-head-sub">اضغطوا على الزر وزأروا بصوت عالٍ!</div></div></div>
+<div class="stars-wrap" id="roar-stars">⭐⭐⭐⭐⭐</div>
+<div class="game-msg" id="roar-msg">اضغطوا وزأروا مثل أسد! 🦁</div>
+<div class="roar-scene" id="roar-scene"><div class="roar-waves-container" id="roar-waves"></div><div class="roar-lion" id="roar-lion">🦁</div></div>
+<div class="roar-pbar-wrap"><div class="roar-pbar" id="roar-pbar"></div></div>
+<button class="roar-big-btn" id="roar-btn" ontouchstart="startRoar(event)" ontouchend="stopRoar()" onmousedown="startRoar(event)" onmouseup="stopRoar()"><span style="font-size:2.4rem;">🦁</span><span>اضغط/ي<br>وزأر/ي!</span></button>
+<button class="btn b-ghost" onclick="stopRoar();goHome()" style="margin-top:14px;">رجوع للقائمة</button>
+</div>
+
+<!-- أيدي للأعلى -->
+<div id="screen-fist" class="screen">
+<button class="back-btn" onclick="goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🙌</div><div><div class="g-head-title">أيدي للأعلى!</div><div class="g-head-sub">ارفعوا اليدين أعلى ما يمكن!</div></div></div>
+<div class="stars-wrap" id="fist-stars">⭐⭐⭐⭐⭐</div>
+<div class="game-msg" id="fist-msg">ارفعوا اليدين للأعلى! 🙌⭐</div>
+<div class="fist-scene" id="fist-scene">
+<div class="fist-explosion" id="fist-exp" style="left:35%;">⭐</div>
+<svg class="arms-svg" id="arms-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="18" r="12" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/><circle cx="45" cy="17" r="2" fill="#1c1917"/><circle cx="55" cy="17" r="2" fill="#1c1917"/><path d="M45 22 Q50 26 55 22" stroke="#f97316" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<rect x="38" y="31" width="24" height="26" rx="8" fill="#a78bfa"/>
+<g class="arm-left"><rect x="20" y="34" width="20" height="8" rx="4" fill="#c4b5fd"/><circle cx="17" cy="38" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<g class="arm-right"><rect x="60" y="34" width="20" height="8" rx="4" fill="#c4b5fd"/><circle cx="83" cy="38" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<text class="star-L" x="5" y="18" font-size="14">⭐</text><text class="star-R" x="78" y="18" font-size="14">⭐</text>
+<rect x="38" y="55" width="10" height="28" rx="5" fill="#7c3aed"/><rect x="52" y="55" width="10" height="28" rx="5" fill="#7c3aed"/><ellipse cx="43" cy="85" rx="7" ry="4" fill="#5b21b6"/><ellipse cx="57" cy="85" rx="7" ry="4" fill="#5b21b6"/>
+</svg>
+</div>
+<div class="fist-instruct">ارفعوا اليدين للأعلى —<br>واضغطوا الزر مع كل رفعة! 🙌</div>
+<div class="fist-counter" id="fist-cnt">0</div>
+<button class="fist-tap-btn" id="fist-btn" ontouchstart="doFist(event)" onclick="doFist(event)"><span style="font-size:2.2rem;">🙌</span><span>اضغطوا!<br>🙌</span></button>
+<button class="btn b-ghost" onclick="goHome()" style="margin-top:12px;">رجوع للقائمة</button>
+</div>
+
+<!-- رقص -->
+<div id="screen-dance" class="screen">
+<button class="back-btn" onclick="stopDance();goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🕺</div><div><div class="g-head-title">رقص!</div><div class="g-head-sub">نفّذوا كل حركة عندما يحين دورها!</div></div></div>
+<div class="stars-wrap" id="dance-stars">⭐⭐⭐⭐⭐</div>
+<div class="dance-stage">
+<div class="disco-lights">
+<div class="disco-light" style="width:120px;height:120px;background:#f87171;top:50%;left:50%;--ds:3s;"></div>
+<div class="disco-light" style="width:100px;height:100px;background:#60a5fa;top:50%;left:30%;--ds:4.5s;"></div>
+<div class="disco-light" style="width:80px;height:80px;background:#a78bfa;top:50%;left:70%;--ds:2.8s;"></div>
+</div>
+<div class="dance-floor">
+<div class="floor-tile" style="background:#f87171;--tfd:0s;"></div><div class="floor-tile" style="background:#fbbf24;--tfd:0.15s;"></div><div class="floor-tile" style="background:#34d399;--tfd:0.3s;"></div><div class="floor-tile" style="background:#60a5fa;--tfd:0.45s;"></div><div class="floor-tile" style="background:#a78bfa;--tfd:0.6s;"></div><div class="floor-tile" style="background:#f9a8d4;--tfd:0.75s;"></div><div class="floor-tile" style="background:#f87171;--tfd:0.9s;"></div><div class="floor-tile" style="background:#fbbf24;--tfd:1.05s;"></div>
+</div>
+<div class="dance-char" id="dance-char">
+<svg viewBox="0 0 70 85" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<circle cx="35" cy="13" r="11" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/><circle cx="30" cy="12" r="2" fill="#1c1917"/><circle cx="40" cy="12" r="2" fill="#1c1917"/><path d="M30 17 Q35 20 40 17" stroke="#f97316" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<g class="dc-body"><rect x="26" y="25" width="18" height="22" rx="6" fill="#f9a8d4"/></g>
+<g class="dc-arm-l"><rect x="12" y="27" width="15" height="7" rx="3.5" fill="#fbbf24"/><circle cx="9" cy="30" r="4.5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<g class="dc-arm-r"><rect x="43" y="27" width="15" height="7" rx="3.5" fill="#fbbf24"/><circle cx="61" cy="30" r="4.5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/></g>
+<g class="dc-leg-l"><rect x="26" y="45" width="9" height="26" rx="4.5" fill="#60a5fa"/><ellipse cx="30" cy="73" rx="6" ry="4" fill="#2563eb"/></g>
+<g class="dc-leg-r"><rect x="35" y="45" width="9" height="26" rx="4.5" fill="#60a5fa"/><ellipse cx="40" cy="73" rx="6" ry="4" fill="#2563eb"/></g>
+</svg>
+</div>
+</div>
+<div class="dance-move-card" id="dance-card"><div class="dmc-icon" id="dmc-icon">🎵</div><div class="dmc-title" id="dmc-title">مستعدين؟</div><div class="dmc-desc" id="dmc-desc">اضغطوا "هيا نرقص!" للبدء</div></div>
+<div class="dance-timer" id="dance-timer"></div>
+<button class="dance-start-btn" id="dance-start-btn" onclick="startDance()">💃 هيا نرقص!</button>
+<button class="btn b-ghost" onclick="stopDance();goHome()" style="margin-top:8px;">رجوع للقائمة</button>
+</div>
+
+<!-- بالون التنفس -->
+<div id="screen-breath" class="screen">
+<button class="back-btn" onclick="stopBreath();goHome()">← رجوع</button>
+<div class="g-head"><div class="g-head-icon">🎈</div><div><div class="g-head-title">بالون التنفس</div><div class="g-head-sub">شهيق لنفخ، زفير لتفريغ</div></div></div>
+<div class="stars-wrap" id="breath-stars">⭐⭐⭐⭐⭐</div>
+<div class="balloon-scene">
+<svg class="balloon-svg" id="breath-balloon" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="balloonGrad" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="70%" stop-color="#ec4899"/><stop offset="100%" stop-color="#be185d"/></radialGradient></defs>
+<path d="M50 5 C20 5 5 28 5 50 C5 75 20 95 50 95 C80 95 95 75 95 50 C95 28 80 5 50 5 Z" fill="url(#balloonGrad)"/>
+<ellipse cx="34" cy="28" rx="14" ry="10" fill="rgba(255,255,255,0.35)"/><ellipse cx="30" cy="24" rx="7" ry="5" fill="rgba(255,255,255,0.25)"/>
+<path d="M45 97 Q50 103 55 97 Q52 107 50 112 Q48 107 45 97Z" fill="#db2777"/>
+<path d="M50 112 Q46 120 50 128" stroke="#f9a8d4" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="breath-dots" id="breath-dots"></div>
+<div class="breath-phase-big" id="breath-phase">اضغطوا "ابدأ" للبدء</div>
+<div class="breath-num" id="breath-num"></div>
+<button class="btn b-ghost" id="breath-start" onclick="startBreath()">▶ ابدأ التنفس</button>
+<button class="btn b-ghost" onclick="stopBreath();goHome()" style="margin-top:6px;">رجوع للقائمة</button>
+</div>
+
+<!-- إتمام -->
+<div class="completion" id="completion">
+<div class="comp-char" id="comp-char">🎉</div>
+<div class="comp-title" id="comp-title">رائع!</div>
+<p class="comp-msg" id="comp-msg">حرّرت طاقة!</p>
+<button class="btn b-amber" style="max-width:260px;margin-top:10px;" onclick="closeCompletion()">▶ لعبة أخرى!</button>
+<button class="btn b-ghost" style="max-width:260px;" onclick="goHome()">🏠 للقائمة</button>
+</div>
+
+<script>
+let energyLevel=88;
+function showS(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const s=document.getElementById('screen-'+id);if(s){s.classList.add('active');s.scrollTop=0;}}
+function goHome(){document.getElementById('completion').classList.remove('show');_currentGameInit=null;stopRoar();stopDance();stopBreath();showS('home');}
+function setStars(id,n){const w=document.getElementById(id+'-stars');if(!w)return;w.innerHTML=['⭐','⭐','⭐','⭐','⭐'].map((_,i)=>`<span class="star${i<n?' on':''}">${i<n?'⭐':'⭐'}</span>`).join('');}
+function reduceEnergy(v){energyLevel=Math.max(8,energyLevel-v);document.getElementById('energy-fill').style.width=energyLevel+'%';const labels=['هدوء 😌','بخير 😊','جيد 😄','نشيط 😤','عالية!'];const i=Math.floor(energyLevel/20);document.getElementById('energy-val').textContent=labels[Math.min(i,4)];}
+let _currentGameInit=null;
+function showCompletion(char,title,msg,reinitFn){document.getElementById('comp-char').textContent=char;document.getElementById('comp-title').textContent=title;document.getElementById('comp-msg').textContent=msg;_currentGameInit=reinitFn||null;document.getElementById('completion').classList.add('show');spawnConf();reduceEnergy(14);}
+function closeCompletion(){document.getElementById('completion').classList.remove('show');if(_currentGameInit){_currentGameInit();}_currentGameInit=null;}
+function spawnConf(){const cols=['#fbbf24','#f87171','#34d399','#a78bfa','#60a5fa','#f9a8d4'];for(let i=0;i<75;i++){const el=document.createElement('div');el.className='conf-piece';el.style.cssText=`left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};width:${7+Math.random()*9}px;height:${7+Math.random()*9}px;border-radius:${Math.random()>.5?'50%':'3px'};--d:${2+Math.random()*3}s;--dl:${Math.random()*1.5}s;`;document.body.appendChild(el);setTimeout(()=>el.remove(),5000);}}
+
+// SHAKE
+let shakeCount=0,shakeGoal=25,shakeLock=false;
+function initShake(){shakeCount=0;shakeLock=false;document.getElementById('shake-cnt').textContent='0';document.getElementById('shake-fill').style.width='0%';document.getElementById('shake-msg').textContent='هزّوا الجسم كله واضغطوا! 🕺💥';const body=document.getElementById('shake-body');if(body)body.classList.remove('shaking');setStars('shake',0);showS('shake');}
+function triggerShake(){if(shakeLock)return;shakeCount++;const pct=Math.min(shakeCount/shakeGoal*100,100);document.getElementById('shake-fill').style.width=pct+'%';document.getElementById('shake-cnt').textContent=shakeCount;const body=document.getElementById('shake-body');if(body){body.classList.remove('shaking');void body.offsetWidth;body.classList.add('shaking');setTimeout(()=>body.classList.remove('shaking'),600);}const wave=document.getElementById('shake-wave');if(wave){wave.classList.remove('pop');void wave.offsetWidth;wave.classList.add('pop');}const emojis=['💥','⚡','🌟','✨','💫'];const burst=document.createElement('span');burst.className='shake-burst';burst.textContent=emojis[Math.floor(Math.random()*emojis.length)];burst.style.cssText=`left:${20+Math.random()*60}%;top:${10+Math.random()*40}%;`;document.getElementById('screen-shake').appendChild(burst);setTimeout(()=>burst.remove(),700);setStars('shake',Math.floor(pct/20));const msgs=['هزّوا أكثر! 💃','يا للطاقة! 💥','رائع! استمروا! 🔥','تقريبًا! شوية كمان! ⚡','أبطال! 🌟'];document.getElementById('shake-msg').textContent=msgs[Math.min(Math.floor(shakeCount/(shakeGoal/5)),msgs.length-1)];if(shakeCount>=shakeGoal){shakeLock=true;setTimeout(()=>showCompletion('🕺','هزّ رائع!',`${shakeCount} هزّة! الجسم تحرّر!`),400);}}
+
+// JUMP
+let jumpCount=0,jumpGoal=20,jumpLock=false;
+function initJump(){jumpCount=0;jumpLock=false;document.getElementById('jump-cnt').textContent='0';document.getElementById('jump-msg').textContent='اقفزوا واضغطوا مع كل قفزة! 🦘';document.getElementById('jump-char').classList.remove('jumping');setStars('jump',0);showS('jump');}
+function doJump(e){if(e)e.preventDefault();if(jumpLock)return;jumpCount++;document.getElementById('jump-cnt').textContent=jumpCount;const char=document.getElementById('jump-char');char.classList.add('jumping');setTimeout(()=>char.classList.remove('jumping'),450);const btn=document.getElementById('jump-btn');btn.classList.add('bouncing');setTimeout(()=>btn.classList.remove('bouncing'),300);const scene=document.getElementById('jump-scene');const star=document.createElement('div');star.className='jump-stars-fly';const JUMP_STARS=['⭐','🌟','💫','✨','🎇'];star.textContent=JUMP_STARS[Math.floor(Math.random()*JUMP_STARS.length)];const sx=(-30+Math.random()*60);star.style.cssText=`left:${30+Math.random()*40}%;bottom:60px;--sx:${sx}px;--sy:-${60+Math.random()*40}px;`;scene.appendChild(star);setTimeout(()=>star.remove(),900);setStars('jump',Math.floor(jumpCount/(jumpGoal/5)));const msgs=['اقفزوا! 🦘','يا للمتعة! 🎉','أبطال! ⚡','الجسم بدأ يخف! 🌟','شوية كمان! 💪'];document.getElementById('jump-msg').textContent=msgs[Math.min(Math.floor(jumpCount/(jumpGoal/5)),msgs.length-1)];if(jumpCount>=jumpGoal){jumpLock=true;setTimeout(()=>showCompletion('🦘','قفز رائع!',`${jumpCount} قفزة! الجسم تحرّر!`,initJump),400);}}
+
+// ROAR
+let roarPower=0,roarDone=false,roarInterval2=null;
+function initRoar(){roarPower=0;roarDone=false;clearInterval(roarInterval2);document.getElementById('roar-pbar').style.width='0%';document.getElementById('roar-msg').textContent='اضغطوا على الزر وزأروا بصوت عالٍ! 🦁';document.getElementById('roar-scene').classList.remove('active');document.getElementById('roar-waves').innerHTML='';setStars('roar',0);showS('roar');}
+function startRoar(e){if(e)e.preventDefault();if(roarDone)return;document.getElementById('roar-scene').classList.add('active');document.getElementById('roar-btn').classList.add('active');document.getElementById('roar-msg').textContent='زأر/ي! 🦁 أوووو!!!';roarInterval2=setInterval(()=>{roarPower=Math.min(roarPower+3,100);document.getElementById('roar-pbar').style.width=roarPower+'%';setStars('roar',Math.floor(roarPower/20));if(roarPower%15===0){const ring=document.createElement('div');ring.className='roar-ring';const s=100+Math.random()*60;ring.style.cssText=`width:${s}px;height:${s}px;`;document.getElementById('roar-waves').appendChild(ring);void ring.offsetWidth;ring.classList.add('explode');setTimeout(()=>ring.remove(),900);}if(roarPower>=100){clearInterval(roarInterval2);roarDone=true;document.getElementById('roar-msg').textContent='واو! زأرت مثل ملك الأسود! 🦁👑';setTimeout(()=>showCompletion('🦁','زئير رائع!','حرّرت الصوت — الجسم يشعر أفضل!',initRoar),700);}},80);}
+function stopRoar(){clearInterval(roarInterval2);document.getElementById('roar-scene').classList.remove('active');document.getElementById('roar-btn').classList.remove('active');if(!roarDone)document.getElementById('roar-msg').textContent='اضغطوا مرة ثانية وزأروا أقوى! 🦁';}
+
+// FIST
+let fistCount=0,fistGoal=25,fistLock=false;
+function initFist(){fistCount=0;fistLock=false;document.getElementById('fist-cnt').textContent='0';document.getElementById('fist-msg').textContent='ارفعوا اليدين للأعلى! 🙌⭐';const svg=document.getElementById('arms-svg');if(svg)svg.classList.remove('raised');setStars('fist',0);showS('fist');}
+function doFist(e){if(e)e.preventDefault();if(fistLock)return;fistCount++;const svg=document.getElementById('arms-svg');const btn=document.getElementById('fist-btn');if(svg){svg.classList.add('raised');setTimeout(()=>svg.classList.remove('raised'),450);}btn.classList.add('tapped');setTimeout(()=>btn.classList.remove('tapped'),200);const exp=document.getElementById('fist-exp');const starEmojis=['⭐','🌟','✨','💫'];exp.textContent=starEmojis[Math.floor(Math.random()*starEmojis.length)];exp.style.left=(20+Math.random()*60)+'%';exp.style.top=(5+Math.random()*30)+'%';exp.classList.remove('pop');void exp.offsetWidth;exp.classList.add('pop');document.getElementById('fist-cnt').textContent=fistCount;setStars('fist',Math.floor(fistCount/(fistGoal/5)));const msgs=['ارفعوا عاليًا! 🙌','يا للطاقة! ⭐','رائع! كمان! 🌟','أبطال! ✨','تقريبًا! شوية كمان! 💫'];document.getElementById('fist-msg').textContent=msgs[Math.min(Math.floor(fistCount/(fistGoal/5)),msgs.length-1)];if(fistCount>=fistGoal){fistLock=true;setTimeout(()=>showCompletion('🙌','أيدي للأعلى!',`${fistCount} رفعة! حرّرت طاقة!`,initFist),400);}}
+
+// DANCE
+const DANCE_MOVES=[
+{icon:'🦵',title:'ركلات للجوانب!',desc:'اركلوا بقوة يمين وشمال بالتناوب!',dur:10,cls:'move-kick'},
+{icon:'🙌',title:'أيدي للأعلى!',desc:'ارفعوا اليدين عاليًا وهزّوها!',dur:8,cls:'move-arms'},
+{icon:'🦶',title:'دوس سريع!',desc:'دوسوا بقوة على الأرض بسرعة!',dur:10,cls:'move-stomp'},
+{icon:'🌀',title:'دوران!',desc:'دوّروا الجسم كله مرة بعد مرة!',dur:6,cls:'move-spin'},
+{icon:'🤸',title:'قفز مع أيدي!',desc:'اقفزوا وافتحوا الأيدي معًا!',dur:10,cls:'move-jump'},
+{icon:'🕺',title:'رقص حر!',desc:'ارقصوا كما تريدون!',dur:14,cls:'move-free'},
+];
+let danceIdx=0,danceTimerI=null,danceActive=false;
+function initDance(){danceIdx=0;danceActive=false;clearInterval(danceTimerI);document.getElementById('dance-card').classList.remove('active');document.getElementById('dmc-icon').textContent='🎵';document.getElementById('dmc-title').textContent='مستعدين؟';document.getElementById('dmc-desc').textContent='اضغطوا "هيا نرقص!" للبدء';document.getElementById('dance-timer').textContent='';document.getElementById('dance-start-btn').style.display='flex';document.getElementById('dance-char').className='dance-char';setStars('dance',0);showS('dance');}
+function startDance(){document.getElementById('dance-start-btn').style.display='none';danceActive=true;danceIdx=0;runDanceMove();}
+function runDanceMove(){if(danceIdx>=DANCE_MOVES.length){document.getElementById('dance-char').className='dance-char';document.getElementById('dance-timer').textContent='🎉';setStars('dance',5);setTimeout(()=>showCompletion('💃','رقص رائع!','6 حركات تحرير — الجسم يشعر بشكل مختلف!',initDance),500);return;}const m=DANCE_MOVES[danceIdx];const card=document.getElementById('dance-card');card.classList.add('active');document.getElementById('dmc-icon').textContent=m.icon;document.getElementById('dmc-title').textContent=m.title;document.getElementById('dmc-desc').textContent=m.desc;const dc=document.getElementById('dance-char');dc.className='dance-char';void dc.offsetWidth;if(m.cls)dc.classList.add(m.cls);setStars('dance',Math.floor(danceIdx/(DANCE_MOVES.length/5)));let sec=m.dur;document.getElementById('dance-timer').textContent=sec;clearInterval(danceTimerI);danceTimerI=setInterval(()=>{sec--;document.getElementById('dance-timer').textContent=sec>0?sec:'✅';if(sec<=0){clearInterval(danceTimerI);danceIdx++;card.classList.remove('active');setTimeout(runDanceMove,700);}},1000);}
+function stopDance(){clearInterval(danceTimerI);danceActive=false;const dc=document.getElementById('dance-char');if(dc)dc.className='dance-char';}
+
+// BREATH
+const BPHASES=[{l:'استنشقوا!',dur:4,cl:'inhale'},{l:'احبسوا...',dur:3,cl:'hold'},{l:'ازفروا ببطء...',dur:5,cl:'exhale'}];
+let breathRound=0,breathGoal=5,breathActive=false,breathTimer=null;
+function initBreath(){breathRound=0;breathActive=false;clearInterval(breathTimer);document.getElementById('breath-phase').textContent='اضغطوا "ابدأ" للبدء';document.getElementById('breath-num').textContent='';const b=document.getElementById('breath-balloon');b.style.transition='none';b.style.transform='scale(0.72) translateY(8px)';buildBDots();document.getElementById('breath-start').style.display='flex';setStars('breath',0);showS('breath');}
+function buildBDots(){document.getElementById('breath-dots').innerHTML=Array.from({length:breathGoal},(_,i)=>`<div class="b-dot" id="bd${i}"></div>`).join('');}
+function startBreath(){breathActive=true;document.getElementById('breath-start').style.display='none';runBreathPhase(0);}
+const B_SCALE={inhale:1.5,hold:1.5,exhale:0.72};
+const B_EMOJIS=['😮‍💨','🤐','😮'];
+function animateBalloon(fromScale,toScale,durationMs){const ball=document.getElementById('breath-balloon');if(!ball)return;ball.style.transition=`transform ${durationMs}ms cubic-bezier(0.4,0,0.2,1)`;requestAnimationFrame(()=>{requestAnimationFrame(()=>{const yShift=toScale>1?-20:(toScale<0.9?8:-20);ball.style.transform=`scale(${toScale}) translateY(${yShift}px)`;});});}
+function runBreathPhase(pi){if(!breathActive)return;const p=BPHASES[pi%3];const phaseMs=p.dur*1000;const prevScale=pi===0?B_SCALE.exhale:(BPHASES[(pi-1+3)%3].cl==='inhale'?B_SCALE.inhale:BPHASES[(pi-1+3)%3].cl==='hold'?B_SCALE.hold:B_SCALE.exhale);animateBalloon(prevScale,B_SCALE[p.cl],phaseMs*0.85);document.getElementById('breath-phase').textContent=p.l+' '+B_EMOJIS[pi%3];let sec=p.dur;document.getElementById('breath-num').textContent=sec;clearInterval(breathTimer);breathTimer=setInterval(()=>{sec--;document.getElementById('breath-num').textContent=sec>0?sec:'';if(sec<=0){clearInterval(breathTimer);if(pi%3===2){breathRound++;const d=document.getElementById('bd'+(breathRound-1));if(d)d.classList.add('done');setStars('breath',Math.floor(breathRound/(breathGoal/5)));document.getElementById('breath-phase').textContent=`جولة ${breathRound} من ${breathGoal} 🌸`;if(breathRound>=breathGoal){breathActive=false;document.getElementById('breath-num').textContent='';setTimeout(()=>showCompletion('🎈','تنفس مثالي!','5 جولات تنفس عميق — الجسم استرخى!',initBreath),500);return;}}setTimeout(()=>runBreathPhase(pi+1),500);}},1000);}
+function stopBreath(){breathActive=false;clearInterval(breathTimer);}
+</script>
+</body>
+</html>
